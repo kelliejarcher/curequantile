@@ -68,6 +68,7 @@ resamples, whereas the function defaults to `b = 200`.
 
 ```{r summary}
 summary <- summary(fit_breast, tau = 0.50, b = 5)
+summary
 ```
 
 The `plot()` function displays the quantile parameter estimates for latency and 
