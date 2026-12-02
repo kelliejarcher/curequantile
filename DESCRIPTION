@@ -7,7 +7,7 @@ Authors@R: c(
     role = c("aut", "cre", "cph"),
     comment = c(ORCID = "0000-0003-1555-5781")),
     person("Bo", "Han", , "bohanstat@ynu.edu.cn", role = "aut"),
-    person("Ingrid", "Van Keilegom", , "ingrid.vankeilegom@kuleuven.be", 
+    person("Ingrid Van", "Keilegom", , "ingrid.vankeilegom@kuleuven.be", 
     role = "aut", comment = c(ORCID = "0000-0001-8827-7642"))
   )
 Description: Fits a mixture cure model using censored quantile regression as

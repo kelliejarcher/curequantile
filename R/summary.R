@@ -46,7 +46,7 @@ summary.curequantile <- function(object, b = 200, probs = c(0.025, 0.975),
   gamma_hat <- cbind(resamples$gamma_est, resamples$gamma_std_err, gamma_z,
                       gamma_p, t(resamples$gamma_percentile))
   ci_labels <- paste0(probs * 100, "%")
-  colnames(gamma_hat)[1:4] <- c("gamma_est", "gamma_se", "Z", "Pvalue", ci_labels)
+  colnames(gamma_hat) <- c("gamma_est", "gamma_se", "Z", "Pvalue", ci_labels)
   beta_z <- resamples$beta_est/resamples$beta_std_err
   beta_p <- pnorm(abs(beta_z), lower.tail = FALSE)*2
   beta_percentile <- matrix(0, nrow = length(beta_p), ncol = 2)
@@ -78,11 +78,15 @@ summary.curequantile <- function(object, b = 200, probs = c(0.025, 0.975),
 print.summary.curequantile <- function(x,
                                        digits = max(3L, getOption("digits") - 3L),
                                        ...) {
+  gamma_mat <- x$gamma_hat[, c(1:3, 5:6, 4), drop = FALSE]
+  beta_mat  <- x$beta_hat[, c(1:3, 5:6, 4), drop = FALSE]
   cat("Incidence estimates from fitted model:\n\n")
-  stats::printCoefmat(x$gamma_hat, digits = digits, P.values = TRUE,
-                      has.Pvalue = TRUE, ...)
+  stats::printCoefmat(gamma_mat, digits = digits, P.values = TRUE,
+                      has.Pvalue = TRUE, cs.ind = c(1:2, 4:5),
+                      tst.ind = 3L, ...)
   cat("\nLatency estimates at tau =", x$tau, "\n\n")
-  stats::printCoefmat(x$beta_hat, digits = digits, P.values = TRUE,
-                      has.Pvalue = TRUE, ...)
+  stats::printCoefmat(beta_mat, digits = digits, P.values = TRUE,
+                      has.Pvalue = TRUE, cs.ind = c(1:2, 4:5),
+                      tst.ind = 3L, ...)
   invisible(x)
 }
