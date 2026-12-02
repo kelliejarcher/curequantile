@@ -85,8 +85,6 @@ bootstrap resamples, whereas the function defaults to `b = 200`.
 ``` r
 
 summary <- summary(fit_breast, tau = 0.50, b = 5)
-#> Warning in colnames(gamma_hat)[1:4] <- c("gamma_est", "gamma_se", "Z",
-#> "Pvalue", : number of items to replace is not a multiple of replacement length
 ```
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) function

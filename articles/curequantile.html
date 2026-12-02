@@ -128,9 +128,7 @@ the latency covariates at the specified quantile, <code>tau</code>. For
 computational speed, this vignette uses <code>b = 5</code> bootstrap
 resamples, whereas the function defaults to <code>b = 200</code>.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_breast</span>, tau <span class="op">=</span> <span class="fl">0.50</span>, b <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in colnames(gamma_hat)[1:4] &lt;- c("gamma_est", "gamma_se", "Z",</span></span>
-<span><span class="co">#&gt; "Pvalue", : number of items to replace is not a multiple of replacement length</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_breast</span>, tau <span class="op">=</span> <span class="fl">0.50</span>, b <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p>The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> function displays the quantile parameter
 estimates for latency and their corresponding confidence intervals for
 each covariate across the user-specified range of <code>tau</code>. For

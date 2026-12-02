@@ -83,5 +83,4 @@ library(survival)
 fit_breast <- curequantile(Surv(log(Time), Delta) ~ Size,
     data = breast_data, subset = 1:200)
 summary <- summary(fit_breast, tau = 0.50, b = 10)
-#> Warning: number of items to replace is not a multiple of replacement length
 ```
